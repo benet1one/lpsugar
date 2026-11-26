@@ -574,7 +574,8 @@ compare_lp <- function(x, y, op, call) {
     
     check_conformable(x, y, drop_dim = TRUE, call = call)
     
-    var <- x - y
+    # (var <- x - y) but faster, avoids running check_conformable() again.
+    var <- subtract_lp(x, y, call)  
     rhs <- c(-var$A)
     dir <- rep(op, length(rhs))
     

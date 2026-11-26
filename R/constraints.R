@@ -199,7 +199,7 @@ new_constraint <- function(roi_constraint, call) {
         lpsugar_attributes = list(
             id = character(n),
             index = character(n),
-            expr = rep_len(format1(call), n)
+            expr = character(n)
         )
     )
 }
