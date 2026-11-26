@@ -19,7 +19,7 @@ lp_solve() to find the optimum."><meta name="google-site-verification" content="
 
     <a class="navbar-brand me-2" href="../index.html">lpsugar</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.32.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.33.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -62,7 +62,7 @@ lp_solve() to find the optimum."><meta name="google-site-verification" content="
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">lp_problem</span><span class="op">(</span>warn_infeasible <span class="op">=</span> <span class="cn">TRUE</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">lp_problem</span><span class="op">(</span>warn_infeasible <span class="op">=</span> <span class="cn">TRUE</span>, robust_index <span class="op">=</span> <span class="cn">TRUE</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -70,10 +70,16 @@ lp_solve() to find the optimum."><meta name="google-site-verification" content="
 
 
 <dl><dt id="arg-warn-infeasible">warn_infeasible<a class="anchor" aria-label="anchor" href="#arg-warn-infeasible"></a></dt>
-<dd><p>If TRUE (the default), will throw a warning
+<dd><p>If <code>TRUE</code> (the default), will throw a warning
 when a linear constraint is infeasible, as soon as the constraint is defined.
 This check only uses the variable's bounds. A problem may be still be infeasible
 even if no warning is thrown.</p></dd>
+
+
+<dt id="arg-robust-index">robust_index<a class="anchor" aria-label="anchor" href="#arg-robust-index"></a></dt>
+<dd><p>If <code>TRUE</code> (the default), indexing variables becomes
+more strict, and indexing errors are more helpful. Set to <code>FALSE</code>
+for a small performance boost if you're sure the model syntax is correct.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>

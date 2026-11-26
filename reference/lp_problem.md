@@ -15,17 +15,23 @@ to find the optimum.
 ## Usage
 
 ``` r
-lp_problem(warn_infeasible = TRUE, ...)
+lp_problem(warn_infeasible = TRUE, robust_index = TRUE, ...)
 ```
 
 ## Arguments
 
 - warn_infeasible:
 
-  If TRUE (the default), will throw a warning when a linear constraint
+  If `TRUE` (the default), will throw a warning when a linear constraint
   is infeasible, as soon as the constraint is defined. This check only
   uses the variable's bounds. A problem may be still be infeasible even
   if no warning is thrown.
+
+- robust_index:
+
+  If `TRUE` (the default), indexing variables becomes more strict, and
+  indexing errors are more helpful. Set to `FALSE` for a small
+  performance boost if you're sure the model syntax is correct.
 
 - ...:
 

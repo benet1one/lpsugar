@@ -1,5 +1,16 @@
 # Changelog
 
+## lpsugar 0.33.0
+
+### New Features
+
+- New option to disable robust indexing for a problem’s variables. It
+  can be turned off with `lp_problem(robust_index = FALSE)`.
+
+### Performance Improvements
+
+- Constraints are now slightly faster.
+
 ## lpsugar 0.32.1
 
 ### Performance Improvements
