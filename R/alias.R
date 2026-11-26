@@ -124,9 +124,10 @@ lp_alias_manual <- function(.problem, definition, expression) {
     ind <- variable_indices(
         old_n = 0L, 
         definition = def,
-        fixed_at = fixed_at
+        fixed_at = fixed_at,
+        problem = .problem
     )
-
+    
     A <- matrix(NA_real_, nrow = length(ind), ncol = 1L) |> 
         as_nodrop()
     

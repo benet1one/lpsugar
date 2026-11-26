@@ -33,11 +33,14 @@ as_robust_index <- function(x) {
         cli_warn("atempt to use robust_index() on a <simple_triplet_matrix>")
         return(x)
     }
-    if (inherits(x, "lpsugar_robust_index")) {
+    if (is_robust_index(x)) {
         x
     } else {
         structure(x, class = c("lpsugar_robust_index", class(x)))
     }
+}
+is_robust_index <- function(x) {
+    inherits(x, "lpsugar_robust_index")
 }
 
 #' @export

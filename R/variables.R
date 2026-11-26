@@ -132,9 +132,10 @@ lp_variable <- function(.problem, definition,
     ind <- variable_indices(
         old_n = ncol(.problem), 
         definition = def,
-        fixed_at = fixed_at
+        fixed_at = fixed_at,
+        problem = .problem
     )
-    
+
     attr(.problem, "n_variables") <- max(
         ncol(.problem), 
         ind, 
@@ -438,9 +439,11 @@ bind_vars <- function(...) {
 # bind_vars(var, var)
 bind_vv <- function(x, y) {
     z <- x
-    z$ind  <- seq_len(length(x) + length(y)) |>
-        unname() |>
-        as_robust_index()
+    z$ind <- seq_len(length(x) + length(y)) |> unname()
+    
+    if (is_robust_index(x$ind)) {
+        z$ind <- as_robust_index(z$ind)
+    }
     
     if (is_quadratic(x) || is_quadratic(y)) {
         x <- as_quadratic(x)
@@ -455,10 +458,14 @@ bind_vv <- function(x, y) {
 }
 # bind_vars(var, const)
 bind_vc <- function(x, y) {
-    x$ind <- c(x$ind, numeric(length(y))) |>
-        unname() |>
-        as_robust_index()
+    is_r <- is_robust_index(x$ind)
+    
+    x$ind <- c(x$ind, numeric(length(y))) |> unname()
     x$ind[] <- seq_along(x$ind)
+    
+    if (is_r) {
+        x$ind <- as_robust_index(x$ind)
+    }
     
     if (is_quadratic(x)) {
         yq <- list(x$Q[[1]] * 0) |> rep(length(y))
@@ -812,7 +819,7 @@ check_consistent_bounds <- function(lower, upper, call = parent.frame()) {
 
 # Index array of variable.
 # Indicates which objective coefficients correspond to this variable.
-variable_indices <- function(old_n, definition, fixed_at) {
+variable_indices <- function(old_n, definition, fixed_at, problem) {
     if (definition$scalar) {
         if (fixed_at) {
             ind <- NA_integer_
@@ -829,7 +836,11 @@ variable_indices <- function(old_n, definition, fixed_at) {
         ind[!fixed_at] <- seq_along(ind[!fixed_at]) + old_n
     }
     
-    as_robust_index(ind)
+    if (lp_options(problem)$robust_index) {
+        ind <- as_robust_index(ind)
+    }
+    
+    return(ind)
 }
 
 new_A_coef <- function(ind, fixed_at, fixed_values) {

@@ -6,10 +6,13 @@
 #' [lp_constraint()] to add constraints and
 #' [lp_solve()] to find the optimum.
 #'
-#' @param warn_infeasible If TRUE (the default), will throw a warning
+#' @param warn_infeasible If `TRUE` (the default), will throw a warning
 #' when a linear constraint is infeasible, as soon as the constraint is defined.
 #' This check only uses the variable's bounds. A problem may be still be infeasible
 #' even if no warning is thrown.
+#' @param robust_index If `TRUE` (the default), indexing variables becomes
+#' more strict, and indexing errors are more helpful. Set to `FALSE`
+#' for a small performance boost if you're sure the model syntax is correct.
 #' @param ... These dots are for future extensions and should be left empty.
 #'
 #' @returns An `lp_problem` object with fields:
@@ -20,7 +23,7 @@
 #' @export
 #'
 #' @example inst/examples/example_problem.R
-lp_problem <- function(warn_infeasible = TRUE, ...) {
+lp_problem <- function(warn_infeasible = TRUE, robust_index = TRUE, ...) {
     rlang::check_dots_empty()
     
     list(
@@ -37,7 +40,8 @@ lp_problem <- function(warn_infeasible = TRUE, ...) {
         n_variables = 0L, # Must equal length of objective coefficients.
         varnames = character(), # Names of variables with their respective indices, e.g. "x[A, 2]".
         options = list(
-            warn_infeasible = warn_infeasible
+            warn_infeasible = warn_infeasible,
+            robust_index = robust_index
         )
     )
 }

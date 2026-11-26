@@ -232,6 +232,23 @@ test_that("print solution", {
     expect_snapshot(s)
 })
 
+test_that("no robust", {
+    p <- lp_problem(robust_index = FALSE) |> 
+        lp_var(x[1:2]) |> 
+        lp_var(y[1:2]) |> 
+        lp_alias(a = bind_vars(x, y, 5:6)) |> 
+        lp_alias_manual(
+            b[1:2], {
+                b[1] = x[1] + y[2]
+                b[2] = x[2] + y[1]
+            }
+        )
+    
+    expect_false(is_robust_index(p$variables$x$ind))
+    expect_false(is_robust_index(p$aliases$a$ind))
+    expect_false(is_robust_index(p$aliases$b$ind))
+})
+
 test_that("benchmarks work", {
     transportation_benchmark()
     expect_no_error(0)
