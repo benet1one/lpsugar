@@ -1,4 +1,4 @@
-# lpsugar (development version)
+# lpsugar 0.33.0
 
 ## New Features
 
