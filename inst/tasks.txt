@@ -1,6 +1,7 @@
 
 Code
 - Check TODOs
+- Speed up code by writing custom ROI::L_constraint()
 
 Nonlinear
 - gradient
