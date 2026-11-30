@@ -127,6 +127,8 @@ p1$constraints
 ## The solution is presented differently
 library(ROI.plugin.highs)
 lp_solve(p0) [c("variables", "aliases")] # z is a variable
+#> Automatically selected solver 'highs'.
+#> ℹ Supress this message by specifying `lp_solve(solver = ...)`
 #> $variables
 #> $variables$x
 #> set
@@ -148,6 +150,8 @@ lp_solve(p0) [c("variables", "aliases")] # z is a variable
 #> list()
 #> 
 lp_solve(p1) [c("variables", "aliases")] # z is an alias
+#> Automatically selected solver 'highs'.
+#> ℹ Supress this message by specifying `lp_solve(solver = ...)`
 #> $variables
 #> $variables$x
 #> set
@@ -320,6 +324,8 @@ p1$aliases
 ## Aliases are computed from the final solution
 library(ROI.plugin.highs)
 s <- lp_solve(p1)
+#> Automatically selected solver 'highs'.
+#> ℹ Supress this message by specifying `lp_solve(solver = ...)`
 s$variables
 #> $x
 #>     Cols

@@ -21,26 +21,29 @@ lpsugar_available_solvers(problem)
 
 ## Value
 
-- `lpsugar_applicable_solvers` returns a character vector with the
+- `lpsugar_applicable_solvers()` returns a character vector with the
   solver names.
 
-- `lpsugar_available_solvers` returns a `data.frame` with information on
-  the solvers.
+- `lpsugar_available_solvers()` returns a `data.frame` with information
+  on the solvers.
 
 ## Details
 
-- `lpsugar_applicable_solvers` returns a character vector of solver
-  names, which can be used in `lp_solve(solver = _)`. It lists solvers
-  which:
+- `lpsugar_applicable_solvers()` returns a character vector of solver
+  names, which can be used in `lp_solve(solver = _)`. If left
+  unspecified,
+  [`lp_solve()`](https://benet1one.github.io/lpsugar/reference/lp_solve.md)
+  automatically chooses the first element in this vector. It lists
+  solvers which:
 
   - Can solve the `problem`.
 
-  - Are installed and have been loaded with
+  - Are installed and loaded with
     [`library(ROI)`](https://roi.r-forge.r-project.org/) or
     `library(ROI.plugin.<solver>)`.
 
-- `lpsugar_available_solvers` returns a `data.frame` with information on
-  the solvers. It lists solvers which:
+- `lpsugar_available_solvers()` returns a `data.frame` with information
+  on the solvers. It lists solvers which:
 
   - Can solve the `problem`.
 

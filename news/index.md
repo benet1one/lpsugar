@@ -1,5 +1,24 @@
 # Changelog
 
+## lpsugar 0.34.0
+
+### Potentially Breaking Changes
+
+- [`lp_solve()`](https://benet1one.github.io/lpsugar/reference/lp_solve.md)
+  now automatically selects the solver when unspecified, and shows a
+  message indicating which one was chosen. It prioritizes faster and
+  more suitable solvers. For instance, it will choose a linear solver
+  over a general nonlinear solver when possible.
+
+- [`lpsugar_applicable_solvers()`](https://benet1one.github.io/lpsugar/reference/lpsugar_applicable_solvers.md)
+  now returns the solvers in a different order, from more suitable to
+  less suitable.
+
+### Bug Fixes
+
+- Fixed
+  [`lpsugar_available_solvers()`](https://benet1one.github.io/lpsugar/reference/lpsugar_applicable_solvers.md).
+
 ## lpsugar 0.33.0
 
 ### New Features

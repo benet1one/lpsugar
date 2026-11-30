@@ -67,6 +67,8 @@ lp_problem() |>
         2*x[1] + 3*x[2] <= 12
     ) |>
     lp_solve()
+#> Automatically selected solver 'highs'.
+#> ℹ Supress this message by specifying `lp_solve(solver = ...)`
 #> – $variables
 #> $x
 #> [1] 3 2

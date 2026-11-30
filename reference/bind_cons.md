@@ -72,6 +72,8 @@ p$constraints
 
 library(ROI.plugin.highs)
 s <- lp_solve(p, binary_as_logical = TRUE)
+#> Automatically selected solver 'highs'.
+#> ℹ Supress this message by specifying `lp_solve(solver = ...)`
 s$variables
 #> $y
 #> [1] 7 7 3 3

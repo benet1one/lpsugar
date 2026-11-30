@@ -43,6 +43,8 @@ problem <- lp_problem() |>
 
 ## Solve directly with lp_solve()
 direct_solution <- lp_solve(problem)
+#> Automatically selected solver 'highs'.
+#> ℹ Supress this message by specifying `lp_solve(solver = ...)`
 direct_solution
 #> – $variables
 #> $x

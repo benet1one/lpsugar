@@ -15,7 +15,7 @@ whereas Available solvers needn't be installed."><meta name="google-site-verific
 
     <a class="navbar-brand me-2" href="../index.html">lpsugar</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.33.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.34.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -72,17 +72,19 @@ whereas Available solvers needn't be installed.</p>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
 
-<ul><li><p><code>lpsugar_applicable_solvers</code> returns a character vector with the solver names.</p></li>
-<li><p><code>lpsugar_available_solvers</code> returns a <code>data.frame</code> with information on the solvers.</p></li>
+<ul><li><p><code>lpsugar_applicable_solvers()</code> returns a character vector with the solver names.</p></li>
+<li><p><code>lpsugar_available_solvers()</code> returns a <code>data.frame</code> with information on the solvers.</p></li>
 </ul></div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
 
-<ul><li><p><code>lpsugar_applicable_solvers</code> returns a character vector of solver names, which
-can be used in <code>lp_solve(solver = _)</code>. It lists solvers which:</p><ul><li><p>Can solve the <code>problem</code>.</p></li>
-<li><p>Are installed and have been loaded with <code><a href="https://roi.r-forge.r-project.org/" class="external-link">library(ROI)</a></code> or <code>library(ROI.plugin.&lt;solver&gt;)</code>.</p></li>
+<ul><li><p><code>lpsugar_applicable_solvers()</code> returns a character vector of solver names, which
+can be used in <code>lp_solve(solver = _)</code>. If left unspecified,
+<code><a href="lp_solve.html">lp_solve()</a></code> automatically chooses the first element in this vector.
+It lists solvers which:</p><ul><li><p>Can solve the <code>problem</code>.</p></li>
+<li><p>Are installed and loaded with <code><a href="https://roi.r-forge.r-project.org/" class="external-link">library(ROI)</a></code> or <code>library(ROI.plugin.&lt;solver&gt;)</code>.</p></li>
 </ul></li>
-<li><p><code>lpsugar_available_solvers</code> returns a <code>data.frame</code> with information on the solvers.
+<li><p><code>lpsugar_available_solvers()</code> returns a <code>data.frame</code> with information on the solvers.
 It lists solvers which:</p><ul><li><p>Can solve the <code>problem</code>.</p></li>
 <li><p>Do not need to be installed.</p></li>
 </ul></li>

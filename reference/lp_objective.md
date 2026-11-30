@@ -85,6 +85,8 @@ p$objective
 
 library(ROI.plugin.highs)
 s <- lp_solve(p)
+#> Automatically selected solver 'highs'.
+#> ℹ Supress this message by specifying `lp_solve(solver = ...)`
 print(s)
 #> – $variables
 #> $made

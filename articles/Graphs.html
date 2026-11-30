@@ -26,7 +26,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">lpsugar</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.33.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.34.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -194,7 +194,7 @@ supply of <span class="math inline">\(0\)</span> and a demand of <span class="ma
 <span>    <span class="op">)</span></span></code></pre></div>
 <p>Let’s find the solution.</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">msp_solution</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/lp_solve.html">lp_solve</a></span><span class="op">(</span><span class="va">msp</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">msp_solution</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/lp_solve.html">lp_solve</a></span><span class="op">(</span><span class="va">msp</span>, solver <span class="op">=</span> <span class="st">"highs"</span><span class="op">)</span></span>
 <span><span class="va">msp_solution</span><span class="op">$</span><span class="va">objective</span></span>
 <span><span class="co">#&gt; [1] 2.097602</span></span>
 <span><span class="va">msp_solution</span><span class="op">$</span><span class="va">variables</span><span class="op">$</span><span class="va">has_flow</span></span>

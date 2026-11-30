@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">lpsugar</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.33.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.34.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -46,6 +46,18 @@
       <small>Source: <a href="https://github.com/benet1one/lpsugar/blob/master/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.34.0" id="lpsugar-0340">lpsugar 0.34.0<a class="anchor" aria-label="anchor" href="#lpsugar-0340"></a></h2>
+<div class="section level3">
+<h3 id="potentially-breaking-changes-0-34-0">Potentially Breaking Changes<a class="anchor" aria-label="anchor" href="#potentially-breaking-changes-0-34-0"></a></h3>
+<ul><li><p><code><a href="../reference/lp_solve.html">lp_solve()</a></code> now automatically selects the solver when unspecified, and shows a message indicating which one was chosen. It prioritizes faster and more suitable solvers. For instance, it will choose a linear solver over a general nonlinear solver when possible.</p></li>
+<li><p><code><a href="../reference/lpsugar_applicable_solvers.html">lpsugar_applicable_solvers()</a></code> now returns the solvers in a different order, from more suitable to less suitable.</p></li>
+</ul></div>
+<div class="section level3">
+<h3 id="bug-fixes-0-34-0">Bug Fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-34-0"></a></h3>
+<ul><li>Fixed <code><a href="../reference/lpsugar_applicable_solvers.html">lpsugar_available_solvers()</a></code>.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.33.0" id="lpsugar-0330">lpsugar 0.33.0<a class="anchor" aria-label="anchor" href="#lpsugar-0330"></a></h2>
 <div class="section level3">

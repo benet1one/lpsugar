@@ -157,7 +157,7 @@ Let’s find the solution.
 
 ``` r
 
-msp_solution <- lp_solve(msp)
+msp_solution <- lp_solve(msp, solver = "highs")
 msp_solution$objective
 #> [1] 2.097602
 msp_solution$variables$has_flow

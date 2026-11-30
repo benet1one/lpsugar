@@ -92,6 +92,8 @@ p_opt <- lp_problem() |>
     lp_constraint(x[1, 1] + x[2, 1] <= 1L)
 
 s1 <- lp_solve(p_opt)
+#> Automatically selected solver 'highs'.
+#> ℹ Supress this message by specifying `lp_solve(solver = ...)`
 s1$status
 #> $code
 #> [1] 0
@@ -114,6 +116,8 @@ s1$variables$x
 #>   b 0 1 1
 
 s2 <- lp_solve(p_opt, binary_as_logical = TRUE)
+#> Automatically selected solver 'highs'.
+#> ℹ Supress this message by specifying `lp_solve(solver = ...)`
 s2$variables$x
 #>    c
 #> r       A    B    C
@@ -127,6 +131,8 @@ p_unb <- lp_problem() |>
     lp_max(y)
 
 s3 <- lp_solve(p_unb)
+#> Automatically selected solver 'highs'.
+#> ℹ Supress this message by specifying `lp_solve(solver = ...)`
 s3$status
 #> $code
 #> [1] 1
@@ -147,6 +153,8 @@ p_no <- lp_problem() |>
     lp_constraint(z[1] <= z[1] - 10)
 
 s5 <- lp_find_feasible(p_no)
+#> Automatically selected solver 'highs'.
+#> ℹ Supress this message by specifying `lp_solve(solver = ...)`
 
 s5$status
 #> $code
