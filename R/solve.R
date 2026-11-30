@@ -1,4 +1,48 @@
 
+SOLVER_PRIORITY <- c(
+    # High performance signature-specific solvers
+    "gurobi",
+    "cplex",
+    "highs",
+    "mosek",
+    "glpk",
+    "coinclp",
+    "symphony",
+    "lpsolve",
+    "qpoases",
+    "quadprog",
+    "osqp",
+    "ecos",
+    "scs",
+    # General nonlinear solvers which require a start value
+    "nloptr.bobyqa", 
+    "nloptr.crs2lm", 
+    "nloptr.direct", 
+    "nloptr.directL", 
+    "nloptr.lbfgs", 
+    "nloptr.neldermead", 
+    "nloptr.newuoa", 
+    "nloptr.sbplx", 
+    "nloptr.stogo", 
+    "nloptr.tnewton", 
+    "nloptr.varmetric", 
+    "nloptr.cobyla", 
+    "nloptr.mma", 
+    "nloptr.auglag", 
+    "nloptr.isres", 
+    "nloptr.slsqp",
+    "alabama",
+    "deoptim",
+    # Slow R based solvers
+    "deoptimr",
+    "optimx",
+    # Other / superseded
+    "ipop",
+    "clp",
+    "cbc",
+    "nlminb"
+)
+
 #' Solve a Linear Problem
 #'
 #' `lp_solve()` computes the optimal solution of an [lp_problem()], whereas
@@ -33,7 +77,7 @@
 lp_solve <- function(.problem, solver, ..., start, binary_as_logical = FALSE) {
     check_problem(.problem)
     op <- as.OP.lp_problem(.problem)
-    applicable <- ROI::ROI_applicable_solvers(op)
+    applicable <- lpsugar_applicable_solvers(op)
     
     if (length(applicable) == 0L) {
         roi_url <- "https://roi.r-forge.r-project.org/installation.html#ROI_plug-ins"
@@ -56,7 +100,14 @@ lp_solve <- function(.problem, solver, ..., start, binary_as_logical = FALSE) {
         )
     }
     
-    if (!missing(solver)) {
+    if (missing(solver)) {
+        solver <- applicable[1]
+        cli_inform(c(
+            "Automatically selected solver '{solver}'.",
+            "i" = "Supress this message by specifying `lp_solve(solver = ...)`"
+        ))
+    } 
+    else {
         solver <- match_solver(solver)
     }
     
@@ -257,12 +308,14 @@ ROI_available_solvers.lp_problem <- function(x, method = getOption("download.fil
 #' @param problem An [lp_problem()] or a [ROI::OP()].
 #'
 #' @details
-#' - `lpsugar_applicable_solvers` returns a character vector of solver names, which
-#' can be used in `lp_solve(solver = _)`. It lists solvers which:
+#' - `lpsugar_applicable_solvers()` returns a character vector of solver names, which
+#' can be used in `lp_solve(solver = _)`. If left unspecified,
+#' [lp_solve()] automatically chooses the first element in this vector.
+#' It lists solvers which:
 #'   - Can solve the `problem`.
-#'   - Are installed and have been loaded with `library(ROI)` or `library(ROI.plugin.<solver>)`.
+#'   - Are installed and loaded with `library(ROI)` or `library(ROI.plugin.<solver>)`.
 #' 
-#' - `lpsugar_available_solvers` returns a `data.frame` with information on the solvers.
+#' - `lpsugar_available_solvers()` returns a `data.frame` with information on the solvers.
 #' It lists solvers which:
 #'   - Can solve the `problem`.
 #'   - Do not need to be installed.
@@ -271,15 +324,15 @@ ROI_available_solvers.lp_problem <- function(x, method = getOption("download.fil
 #' they will also be listed.
 #' 
 #' @returns 
-#' - `lpsugar_applicable_solvers` returns a character vector with the solver names.
-#' - `lpsugar_available_solvers` returns a `data.frame` with information on the solvers.
+#' - `lpsugar_applicable_solvers()` returns a character vector with the solver names.
+#' - `lpsugar_available_solvers()` returns a `data.frame` with information on the solvers.
 #' @seealso [ROI::ROI_applicable_solvers()], [ROI::ROI_available_solvers()].
 #' 
 #' @export
 #'
 #' @example inst/examples/example_applicable_solvers.R
 lpsugar_applicable_solvers <- function(problem) {
-    if (inherits(problem, "lp_problem")) {
+    app <- if (inherits(problem, "lp_problem")) {
         op <- as.OP(problem)
         ROI::ROI_applicable_solvers(op)
     } 
@@ -289,6 +342,9 @@ lpsugar_applicable_solvers <- function(problem) {
     else {
         cli_abort("`problem` must be an `lp_problem` or an `OP` object.")
     }
+    
+    c(SOLVER_PRIORITY[SOLVER_PRIORITY %in% app],
+      setdiff(app, SOLVER_PRIORITY))
 }
 
 #' @rdname lpsugar_applicable_solvers

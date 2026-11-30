@@ -72,15 +72,15 @@ test_that("feasible", {
     p <- no_obj |> lp_minimize(0)
     expect_snapshot(p)
     
-    s <- no_obj |> lp_minimize(0) |> lp_solve()
-    f <- no_obj |> lp_find_feasible()
+    s <- no_obj |> lp_minimize(0) |> lp_solve(solver = "highs")
+    f <- no_obj |> lp_find_feasible(solver = "highs")
 
     expect_equal(s, f)
 })
 
 test_that("no variables", {
     expect_error(
-        lp_problem() |> lp_min(0) |> lp_solve(),
+        lp_problem() |> lp_min(0) |> lp_solve(solver = "highs"),
         "no variables"
     )
 })
@@ -134,7 +134,7 @@ test_that("infeasible", {
         lp_alias(a = 2*z[1]) |>
         lp_constraint(z <= z - 1)
 
-    s <- lp_find_feasible(p)
+    s <- lp_find_feasible(p, solver = "highs")
     expect_snapshot(s)
 })
 
@@ -198,10 +198,16 @@ test_that("changing direction", {
 
 test_that("solvers", {
     withr::local_package("ROI.plugin.highs")
+    withr::local_package("ROI.plugin.nloptr")
     
     p <- lp_problem() |> 
         lp_var(x, upper = 10) |> 
         lp_max(x)
+    
+    expect_message(
+        lp_solve(p),
+        "Automatically selected solver 'highs'"
+    )
     
     lp_solve(p, solver = c("lows", "mids", "highs"))
     lp_solve(p, solver = c("lows", "mids", "ROI.plugin.highs"))
@@ -227,7 +233,7 @@ test_that("print solution", {
             twice_vec = long_vec * 2,
             short_vec = long_vec[1:10]
         ) |> 
-        lp_find_feasible()
+        lp_find_feasible(solver = "highs")
     
     expect_snapshot(s)
 })

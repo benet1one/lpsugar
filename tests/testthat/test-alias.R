@@ -8,7 +8,7 @@ test_that("alias", {
     dx <- p |>
         lp_alias(dx = diag(x)) |>
         lp_min(sum(x)) |>
-        lp_solve() |>
+        lp_solve(solver = "highs") |>
         _$aliases$dx
 
     expect_equal(c(dx), c(1, 4))

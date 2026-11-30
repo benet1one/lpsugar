@@ -110,6 +110,8 @@ test_that("zero length variable", {
 })
 
 test_that("fully fixed", {
+    withr::local_package("ROI.plugin.highs")
+    
     xval <- c(3, 4, 5, 6)
     yval <- c(4, 2, 1, 0)
     
@@ -122,7 +124,7 @@ test_that("fully fixed", {
     expect_true(ncol(p) == 0)
     
     expect_error(
-        lp_solve(p),
+        lp_solve(p, solver = "highs"),
         "Problem has no variables"
     )
     
@@ -130,7 +132,7 @@ test_that("fully fixed", {
         lp_var(z) |> 
         lp_con(z + x[1] <= 2)
     
-    s2 <- lp_solve(p2)
+    s2 <- lp_solve(p2, solver = "highs")
 })
 
 test_that("NA/NaN", {

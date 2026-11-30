@@ -14,8 +14,8 @@ lpsugar_available_solvers(problem)
 }
 \value{
 \itemize{
-\item \code{lpsugar_applicable_solvers} returns a character vector with the solver names.
-\item \code{lpsugar_available_solvers} returns a \code{data.frame} with information on the solvers.
+\item \code{lpsugar_applicable_solvers()} returns a character vector with the solver names.
+\item \code{lpsugar_available_solvers()} returns a \code{data.frame} with information on the solvers.
 }
 }
 \description{
@@ -24,13 +24,15 @@ whereas Available solvers needn't be installed.
 }
 \details{
 \itemize{
-\item \code{lpsugar_applicable_solvers} returns a character vector of solver names, which
-can be used in \verb{lp_solve(solver = _)}. It lists solvers which:
+\item \code{lpsugar_applicable_solvers()} returns a character vector of solver names, which
+can be used in \verb{lp_solve(solver = _)}. If left unspecified,
+\code{\link[=lp_solve]{lp_solve()}} automatically chooses the first element in this vector.
+It lists solvers which:
 \itemize{
 \item Can solve the \code{problem}.
-\item Are installed and have been loaded with \code{library(ROI)} or \verb{library(ROI.plugin.<solver>)}.
+\item Are installed and loaded with \code{library(ROI)} or \verb{library(ROI.plugin.<solver>)}.
 }
-\item \code{lpsugar_available_solvers} returns a \code{data.frame} with information on the solvers.
+\item \code{lpsugar_available_solvers()} returns a \code{data.frame} with information on the solvers.
 It lists solvers which:
 \itemize{
 \item Can solve the \code{problem}.
