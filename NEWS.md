@@ -1,3 +1,19 @@
+# lpsugar 0.34.0
+
+## Potentially Breaking Changes
+
+* `lp_solve()` now automatically selects the solver when unspecified,
+and shows a message indicating which one was chosen.
+It prioritizes faster and more suitable solvers. For instance, it will
+choose a linear solver over a general nonlinear solver when possible.
+
+* `lpsugar_applicable_solvers()` now returns the solvers in a different
+order, from more suitable to less suitable. 
+
+## Bug Fixes
+
+* Fixed `lpsugar_available_solvers()`.
+
 # lpsugar 0.33.0
 
 ## New Features
