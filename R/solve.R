@@ -350,7 +350,16 @@ lpsugar_applicable_solvers <- function(problem) {
 #' @rdname lpsugar_applicable_solvers
 #' @export
 lpsugar_available_solvers <- function(problem) {
-    ROI_available_solvers(problem)
+    if (inherits(problem, "lp_problem")) {
+        op <- as.OP(problem)
+        ROI::ROI_available_solvers(op)
+    } 
+    else if (inherits(problem, "OP")) {
+        ROI::ROI_available_solvers(problem)
+    } 
+    else {
+        cli_abort("`problem` must be an `lp_problem` or an `OP` object.")
+    }
 }
 
 #' Show Control Arguments for a Solver
