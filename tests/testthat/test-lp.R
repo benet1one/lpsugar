@@ -205,7 +205,7 @@ test_that("solvers", {
         lp_max(x)
     
     expect_message(
-        lp_solve(p),
+        lp_find_feasible(p),
         "Automatically selected solver 'highs'"
     )
     
