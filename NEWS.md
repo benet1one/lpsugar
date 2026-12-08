@@ -1,3 +1,9 @@
+# lpsugar 0.34.1
+
+## Improvements
+
+* No longer suggesting to load a ROI plugin when it is not installed.
+
 # lpsugar 0.34.0
 
 ## Potentially Breaking Changes
