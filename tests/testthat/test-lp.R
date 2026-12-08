@@ -216,7 +216,7 @@ test_that("solvers", {
         lp_solve(p, solver = c("lows", "mids")),
         paste(
             "Could not find solver 'lows'.",
-            "Did you forget to load it with `library\\(ROI.plugin.lows\\)",
+            "Loaded solvers are",
             sep = ".*"
         )
     )

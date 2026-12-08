@@ -206,10 +206,18 @@ match_solver <- function(solver, call = parent.frame()) {
     out <- solver_clean[solver_clean %in% loaded_solvers]
     
     if (length(out) == 0L) {
+        pkg <- paste0("ROI.plugin.", solver_clean[1])
+        msg <- c(
+            "Could not find solver '{solver[1]}'.",
+            "i" = "Loaded solvers are {sQuote(loaded_solvers)}."
+        )
+        
+        if (rlang::is_installed(pkg) && !rlang::is_attached(pkg)) {
+            msg <- c(msg, ">" = "Did you forget to load it with `library({pkg})`?")
+        }
+        
         cli_abort(
-            c("Could not find solver '{solver[1]}'.",
-              "i" = "Loaded solvers are {sQuote(loaded_solvers)}.",
-              ">" = "Did you forget to load it with `library(ROI.plugin.{solver_clean[1]})`?"),
+            msg,
             call = call,
             class = "lpsugar_error_unknown_solver"
         )

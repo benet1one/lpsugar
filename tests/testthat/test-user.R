@@ -212,7 +212,6 @@ test_that("solver control", {
         paste(
             "Could not find solver 'lows'.",
             "Loaded solvers are .+",
-            "Did you forget to load it with `library\\(ROI.plugin.lows\\)`?",
             sep = ".*"
         )
     )
