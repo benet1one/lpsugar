@@ -54,7 +54,7 @@ test_that("sum", {
 
     expect_error(
         p |> lp_eval(sum(x, NA)),
-        "Right-hand-side object contains NA values"
+        "Right-hand-side .+ contains NA/NaN values"
     )
 
     expect_equal(

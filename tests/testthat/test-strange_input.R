@@ -135,13 +135,32 @@ test_that("fully fixed", {
     s2 <- lp_solve(p2, solver = "highs")
 })
 
-test_that("NA/NaN", {
+test_that("NA/NaN/NULL", {
     p <- lp_problem() |> 
         lp_var(x)
     
-    expect_error(p |> lp_max(x/0))
-    expect_error(p |> lp_min(x^2 / 0))
-    expect_error(p |> lp_con(x <= NaN))
+    l <- list()
+    
+    expect_error(
+        p |> lp_max(x/0), 
+        "NAs or NaNs produced."
+    )
+    expect_error(
+        p |> lp_min(x^2 / 0), 
+        "NAs or NaNs produced."
+    )
+    expect_error(
+        p |> lp_con(x <= 0 * Inf), 
+        "Right-hand-side `0 \\* Inf` contains NA/NaN values."
+    )
+    expect_error(
+        p |> lp_min(l$nothing * x),
+        "Left-hand-side `l\\$nothing` is NULL or length 0."
+    )
+    expect_error(
+        p |> lp_min(2*x < integer(0)),
+        "Right-hand-side `integer\\(0\\)` is NULL or length 0."
+    )
 })
 
 test_that("abs alias", {

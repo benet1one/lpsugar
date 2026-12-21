@@ -333,9 +333,6 @@ test_that("operations", {
     expect_equal(2*y, y + y)
     expect_equal(-z, z - 2*z)
 
-    expect_error(c(1, 2, NA) + y, "Left-hand-side object contains NA values")
-    expect_error(y / c(1, 2, NA), "Right-hand-side object contains NA values")
-
     expect_error(2/x, "Cannot divide by a variable")
     expect_error(!x, "only supported for binary variables")
 
