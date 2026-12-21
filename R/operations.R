@@ -95,34 +95,38 @@ Ops.nonlinear <- function(e1, e2) {
 }
 
 check_no_na <- function(e1, e2, call) {
-    expr <- rlang::get_expr(call)
-    call_lhs <- expr[[2]] |> rlang::as_label()
-    call_rhs <- expr[[3]] |> rlang::as_label()
-    
     if (length(e1) == 0L) {
+        expr <- rlang::get_expr(call)
+        object <- expr[[2]] |> rlang::as_label()
         cli_abort(
-            "Left-hand-side `{call_lhs}` is NULL or length 0.", 
+            "Left-hand-side `{object}` is NULL or length 0.", 
             class = "lpsugar_error_null_values",
             call = call
         )
     }
     if (length(e2) == 0L) {
+        expr <- rlang::get_expr(call)
+        object <- expr[[3]] |> rlang::as_label()
         cli_abort(
-            "Right-hand-side `{call_rhs}` is NULL or length 0.", 
+            "Right-hand-side `{object}` is NULL or length 0.", 
             class = "lpsugar_error_null_values",
             call = call
         )
     }
     if (!is_lp_variable(e1) && anyNA(e1)) {
+        expr <- rlang::get_expr(call)
+        object <- expr[[2]] |> rlang::as_label()
         cli_abort(
-            "Left-hand-side `{call_lhs}` contains NA/NaN values.", 
+            "Left-hand-side `{object}` contains NA/NaN values.", 
             class = "lpsugar_error_na_values",
             call = call
         )
     }
     if (!is_lp_variable(e2) && anyNA(e2)) {
+        expr <- rlang::get_expr(call)
+        object <- expr[[3]] |> rlang::as_label()
         cli_abort(
-            "Right-hand-side `{call_rhs}` contains NA/NaN values.", 
+            "Right-hand-side `{object}` contains NA/NaN values.", 
             class = "lpsugar_error_na_values",
             call = call
         )
