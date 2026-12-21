@@ -1,5 +1,16 @@
 # Changelog
 
+## lpsugar 0.34.2
+
+### Bug Fixes
+
+- Operations with `NULL` or length 0 objects no longer throw an internal
+  error, but a helpful error indicating what the problem is.
+
+### Improvements
+
+- Better error handling for operations with `NA/NaN/NULL` values.
+
 ## lpsugar 0.34.1
 
 ### Improvements
