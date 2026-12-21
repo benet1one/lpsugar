@@ -88,21 +88,25 @@ check_index_valid <- function(x, ind, margin = 1L, call = parent.frame()) {
     if (margin == 0L) {
         n <- length(x)
         nams <- names(x)
-        n_txt <- paste0("Object is length ", n, ".")
+        
+        delayedAssign("n_txt", paste0("Object is length ", n, "."))
         in_dim <- ""
     }
     else {
-        n <- dim2(x)[margin]
-        nams <- dimnames(x)[[margin]]
-        dnn <- names(dimnames(x))[margin]
-        dn_txt <- if (length(dnn) == 1L && dnn != "") {
-            paste0(margin, " (", dnn, ")")
-        } else {
-            margin
-        }
+        delayedAssign("n", dim2(x)[margin])
+        delayedAssign("nams", dimnames(x)[[margin]])
+        delayedAssign("dnn", names(dimnames(x))[margin])
         
-        n_txt <- paste0("Dimension ", dn_txt, " is length ", n, ".")
-        in_dim <- paste(" in dimension", dn_txt)
+        delayedAssign("dn_txt", {
+            if (length(dnn) == 1L && dnn != "") {
+                paste0(margin, " (", dnn, ")")
+            } else {
+                margin
+            }
+        })
+        
+        delayedAssign("n_txt", paste0("Dimension ", dn_txt, " is length ", n, "."))
+        delayedAssign("in_dim", paste0(" in dimension ", dn_txt))
     }
     
     if (anyNA(ind)) {
