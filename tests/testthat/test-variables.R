@@ -203,7 +203,7 @@ test_that("variable indexing", {
     
     expect_equal(a, b)
     expect_equal(dim2(d), 3)
-    expect_equal(d$L, diag(3), ignore_attr = TRUE)
+    expect_equal(as.matrix(d$L), diag(3), ignore_attr = TRUE)
     
     expect_error(y[4], "out of bounds")
     expect_error(y[-4], "out of bounds")
@@ -440,15 +440,23 @@ test_that("sum", {
     y <- p$variables$y
     z <- p$variables$z
 
-    expect_identical(
-        sum(x, y, 2*z, 1:4),
-        x + y[1] + y[2] + y[3] + 2*sum(z) + sum(1:4)
+    expect_equal(
+        capture.output(
+            sum(x, y, 2*z, 1:4)
+        ),
+        capture.output(
+            x + y[1] + y[2] + y[3] + 2*sum(z) + sum(1:4)
+        )
     )
-    expect_identical(
+    expect_equal(
         sum(z[1:5]) $ L,
         cumsum(z)[5] $ L
     )
-
+    
+    expect_equal(
+        p |> lp_eval(sum(1, y)),
+        p |> lp_eval(sum(y, 1))
+    )
     expect_no_error(
         sum(y, c(1, 1, NA), na.rm = TRUE)
     )

@@ -103,8 +103,8 @@ test_that("sum over", {
     s1 <- p |> lp_eval(sum_over(j = 1:2, x * a[, j]))
     s2 <- p |> lp_eval(sum_over(i = 1:3, j = 1:2, x[i] * a[i, j]))
 
-    expect_equal(s1$L, c(5, 7, 9), ignore_attr = TRUE)
-    expect_equal(s2$L, c(5, 7, 9), ignore_attr = TRUE)
+    expect_equal(c(s1$L), c(5, 7, 9))
+    expect_equal(c(s2$L), c(5, 7, 9))
 
     q <- lp_problem() |>
         lp_var(y[1:3, 1:3])
@@ -112,11 +112,9 @@ test_that("sum over", {
     s3 <-  q |> lp_eval(sum_over(i = 1:3, diag(y)[i] * i))
 
     expect_equal(
-        s3$L,
-        c(1, 0, 0, 0, 2, 0, 0, 0, 3),
-        ignore_attr = TRUE
+        c(s3$L),
+        c(1, 0, 0, 0, 2, 0, 0, 0, 3)
     )
-
 
     my_list <- list(1:2, 2:9, 3:6)
 

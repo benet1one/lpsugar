@@ -20,8 +20,8 @@ test_that("quadratic simple", {
     )
 
     expect_equal(
-        (x + 2) * (y + 3),
-        x*y + 2*y + x*3 + 2*3
+        (2 + x) * (3 + y),
+        2*3 + x*3 + 2*y + x*y
     )
 
     expect_equal(
