@@ -77,9 +77,9 @@ sum.lp_variable <- function(x, ..., na.rm = FALSE) {
         x$Q <- list(purrr::reduce(x$Q, `+`))
     }
     
-    x$L <- colSums(x$L) |>
+    x$L <- slam::col_sums(x$L) |>
         matrix(nrow = 1L) |>
-        as_nodrop()
+        as_sparse()
     x$A <- sum(x$A) |>
         matrix(nrow = 1L, ncol = 1L) |>
         as_nodrop()

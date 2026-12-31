@@ -210,7 +210,7 @@ update_variables <- function(.problem, field = "variables") {
         
         x$L <- x$L |> 
             cbind(matrix(0, nrow = nrow(x$L), ncol = add_n)) |> 
-            as_nodrop()
+            as_sparse()
 
         colnames(x$L) <- varnames
         vars[[i]] <- x
@@ -451,7 +451,7 @@ bind_vv <- function(x, y) {
         z$Q <- c(x$Q, y$Q)
     }
     
-    z$L <- rbind(x$L, y$L) |> as_nodrop()
+    z$L <- rbind(x$L, y$L) |> as_sparse()
     z$A <- rbind(x$A, y$A) |> as_nodrop()
     
     transformed_variable(z, check_na = FALSE)
@@ -472,15 +472,10 @@ bind_vc <- function(x, y) {
         x$Q <- c(x$Q, yq)
     }
     
-    x$L <- rbind(
-        x$L,
-        matrix(0, nrow = length(y), ncol = ncol(x$L))
-    ) |> as_nodrop()
-    
-    x$A <- rbind(
-        x$A,
-        matrix(y, ncol = 1L)
-    ) |> as_nodrop()
+    x$L <- rbind(x$L, matrix(0, nrow = length(y), ncol = ncol(x$L))) |> 
+        as_sparse()
+    x$A <- rbind(x$A, matrix(y, ncol = 1)) |> 
+        as_nodrop()
     
     transformed_variable(x)
 }
@@ -852,7 +847,7 @@ new_L_coef <- function(ind, ncol, colnames, fixed_at) {
     L <- matrix(0, ncol = ncol, nrow = length(ind))
     L[!fixed_at, ind[!fixed_at]] <- diag(sum(!fixed_at))
     colnames(L) <- colnames
-    as_nodrop(L)
+    as_sparse(L)
 }
 
 # Gives the colnames of $L

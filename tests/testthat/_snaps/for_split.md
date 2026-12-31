@@ -22,7 +22,7 @@
       $L
            x[1,a] x[2,a] x[1,b] x[2,b] x[1,c] x[2,c]
       [1,]      1      0      0      0      0      0
-      with class 'lpsugar_nodrop'
+      with class 'lpsugar_sparse_matrix'
       
       $A
            [,1]
@@ -34,7 +34,7 @@
       $L
            x[1,a] x[2,a] x[1,b] x[2,b] x[1,c] x[2,c]
       [1,]      0      0      1      0      0      0
-      with class 'lpsugar_nodrop'
+      with class 'lpsugar_sparse_matrix'
       
       $A
            [,1]
@@ -46,7 +46,7 @@
       $L
            x[1,a] x[2,a] x[1,b] x[2,b] x[1,c] x[2,c]
       [1,]      0      0      0      0      1      0
-      with class 'lpsugar_nodrop'
+      with class 'lpsugar_sparse_matrix'
       
       $A
            [,1]
@@ -58,7 +58,7 @@
       $L
            x[1,a] x[2,a] x[1,b] x[2,b] x[1,c] x[2,c]
       [1,]      0      1      0      0      0      0
-      with class 'lpsugar_nodrop'
+      with class 'lpsugar_sparse_matrix'
       
       $A
            [,1]
@@ -70,7 +70,7 @@
       $L
            x[1,a] x[2,a] x[1,b] x[2,b] x[1,c] x[2,c]
       [1,]      0      0      0      1      0      0
-      with class 'lpsugar_nodrop'
+      with class 'lpsugar_sparse_matrix'
       
       $A
            [,1]
@@ -82,7 +82,7 @@
       $L
            x[1,a] x[2,a] x[1,b] x[2,b] x[1,c] x[2,c]
       [1,]      0      0      0      0      0      1
-      with class 'lpsugar_nodrop'
+      with class 'lpsugar_sparse_matrix'
       
       $A
            [,1]

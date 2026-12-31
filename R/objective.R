@@ -76,7 +76,7 @@ objective_quadratic <- function(.problem, objective, expr = "") {
         .problem,
         type = type,
         Q = objective$Q[[1]],
-        L = unclass(objective$L),
+        L = as.matrix(objective$L),
         A = unclass(objective$A),
         expr = expr
     )

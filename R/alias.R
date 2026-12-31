@@ -132,7 +132,7 @@ lp_alias_manual <- function(.problem, definition, expression) {
         as_nodrop()
     
     L <- matrix(0, nrow = length(ind), ncol = ncol(.problem)) |> 
-        as_nodrop()
+        as_sparse()
     
     colnames(L) <- variable.names(.problem)
 

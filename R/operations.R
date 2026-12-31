@@ -378,7 +378,7 @@ power_v_c <- function(x, c, call) {
     }
     
     if (any(c == 2)) {
-        i2 <- (c == 2)
+        i2 <- which(c == 2)
         xsquared <- multiply_v_v(x, x, call)
         
         x$Q <- xsquared$Q
@@ -389,8 +389,9 @@ power_v_c <- function(x, c, call) {
         x$A[i2, ] <- xsquared$A[i2, ]
     }
     
-    x$L[c == 0, ] <- 0
-    x$A[c == 0, ] <- 1
+    i0 <- which(c == 0)
+    x$L[i0, ] <- 0
+    x$A[i0, ] <- 1
     
     transformed_variable(x, call = call)
 }
@@ -473,8 +474,8 @@ matrix_multiply_v_c <- function(x, y, call) {
         out$Q <- list()
     }
     
-    out$L <- out$L[integer(), , drop = TRUE]
-    out$A <- out$A[integer(), , drop = TRUE]
+    out$L <- matrix(nrow = 0, ncol = ncol(out$L))
+    out$A <- matrix(nrow = 0, ncol = 1)
     
     for (j in 1:ncol(y)) for (i in 1:nrow(x)) {
         z <- sum(x[i, ] * y[, j])
@@ -486,7 +487,7 @@ matrix_multiply_v_c <- function(x, y, call) {
         out$A <- rbind(out$A, z$A)
     }
     
-    out$L <- as_nodrop(out$L)
+    out$L <- as_sparse(out$L)
     out$A <- as_nodrop(out$A)
     
     transformed_variable(out, call = call)
@@ -528,8 +529,8 @@ matrix_multiply_v_v <- function(x, y, call) {
     out$ind[] <- seq_along(out$ind)
     
     out$Q <- list()
-    out$L <- out$L[integer(), , drop = TRUE]
-    out$A <- out$A[integer(), , drop = TRUE]
+    out$L <- matrix(nrow = 0, ncol = ncol(out$L))
+    out$A <- matrix(nrow = 0, ncol = 1)
     
     for (j in 1:ncol(y)) for (i in 1:nrow(x)) {
         z <- sum(x[i, ] * y[, j])
@@ -538,7 +539,7 @@ matrix_multiply_v_v <- function(x, y, call) {
         out$A <- rbind(out$A, z$A)
     }
     
-    out$L <- as_nodrop(out$L)
+    out$L <- as_sparse(out$L)
     out$A <- as_nodrop(out$A)
     
     transformed_variable(out, call = call)

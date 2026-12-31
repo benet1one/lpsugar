@@ -1,0 +1,98 @@
+
+# Class -----------------------
+
+as_sparse <- function(x) {
+    if (!inherits(x, "simple_triplet_matrix")) {
+        x <- slam::as.simple_triplet_matrix(x)
+    }
+    
+    class(x) <- c("lpsugar_sparse_matrix", class(x)) |> unique()
+    return(x)
+}
+
+#' @export
+print.lpsugar_sparse_matrix <- function(x, ...) {
+    print(as.matrix(x))
+    cat("with class 'lpsugar_sparse_matrix'\n")
+    invisible(x)
+}
+
+#' @export
+`[.lpsugar_sparse_matrix` <- function(x, i, j, drop = FALSE) {
+    if (!isFALSE(drop)) {
+        cli_abort("Internal error, drop = TRUE not available for sparse matrices")
+    }
+    
+    if (anyDuplicated(i)) {
+        out <- lapply(i, \(r) x[r, ]) |> bind_simple_triplet_matrices()
+        
+        if (!missing(j)) {
+            out <- out[, j]
+        }
+    } else {
+        out <- NextMethod()
+    }
+    
+    as_sparse(out)
+}
+#' @export
+`[<-.lpsugar_sparse_matrix` <- function(x, ..., value) {
+    NextMethod() |> as_sparse()
+}
+
+#' @export
+Ops.lpsugar_sparse_matrix <- function(e1, e2) {
+    if (missing(e2)) {
+        out <- NextMethod() |> as_sparse()
+        return(out)
+    }
+    
+    if (rlang::is_atomic(e1, n = 1)) {
+        e1 <- array(e1, dim = dim(e2))
+    }
+    if (rlang::is_atomic(e2, n = 1)) {
+        e2 <- array(e2, dim = dim(e1))
+    }
+    
+    NextMethod() |> as_sparse()
+}
+#' @export
+Math.lpsugar_sparse_matrix <- function(x, ...) {
+    NextMethod() |> as_sparse()
+}
+
+# Utils -----------------------
+
+bind_simple_triplet_matrices <- function(mats) {
+    # TODO Consider using the other function.
+    rlang::exec(rbind, !!!mats)
+}
+# Slightly faster, but currently unused.
+bind_simple_triplet_matrices_2 <- function(mats) {
+    out <- mats[[1]]
+    rn_out <- rownames(out) %||% rep("", nrow(out))
+    cn_out <- colnames(out)
+    
+    if (length(mats) >= 2L) for (k in 2:length(mats)) {
+        mk <- mats[[k]]
+        rn <- rownames(mk) %||% rep("", nrow(mk))
+        
+        out <- slam::simple_triplet_matrix(
+            i = c(out$i, mk$i + nrow(out)),
+            j = c(out$j, mk$j),
+            v = c(out$v, mk$v),
+            nrow = nrow(out) + nrow(mk),
+            ncol = ncol(out)
+        )
+        
+        rn_out <- c(rn_out, rn)
+        cn_out <- cn_out %||% colnames(mk)
+    }
+    
+    if (!all(rn_out == "")) {
+        rownames(out) <- rn_out
+    }
+    
+    colnames(out) <- cn_out
+    out
+}
