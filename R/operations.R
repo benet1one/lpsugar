@@ -378,13 +378,14 @@ power_v_c <- function(x, c, call) {
     }
     
     if (any(c == 2)) {
-        i2 <- which(c == 2)
+        i2 <- (c == 2)
         xsquared <- multiply_v_v(x, x, call)
         
         x$Q <- xsquared$Q
         x$Q[!i2] <- x$Q[!i2] |>
             lapply(\(q) q*0)
         
+        i2 <- which(c == 2)
         x$L[i2, ] <- xsquared$L[i2, ]
         x$A[i2, ] <- xsquared$A[i2, ]
     }

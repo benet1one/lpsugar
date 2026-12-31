@@ -23,7 +23,7 @@ print.lpsugar_sparse_matrix <- function(x, ...) {
         cli_abort("Internal error, drop = TRUE not available for sparse matrices")
     }
     
-    if (anyDuplicated(i)) {
+    if (!missing(i) && anyDuplicated(i)) {
         out <- lapply(i, \(r) x[r, ]) |> bind_simple_triplet_matrices()
         
         if (!missing(j)) {
