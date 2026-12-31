@@ -41,6 +41,18 @@ print.lpsugar_sparse_matrix <- function(x, ...) {
 }
 
 #' @export
+`==.lpsugar_sparse_matrix` <- function(e1, e2) {
+    if (slam::is.simple_triplet_matrix(e1)) {
+        e1 <- as.matrix(e1)
+    }
+    if (slam::is.simple_triplet_matrix(e2)) {
+        e2 <- as.matrix(e2)
+    }
+    
+    e1 == e2
+}
+
+#' @export
 Ops.lpsugar_sparse_matrix <- function(e1, e2) {
     if (missing(e2)) {
         out <- NextMethod() |> as_sparse()
