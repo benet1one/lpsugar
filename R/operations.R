@@ -670,8 +670,8 @@ horizontal_multiply <- function(x, c) {
         x*c[1]
     }
     else {
-        c <- array(c, dim = dim(x))
-        x*c
+        x$v <- x$v * c[x$i]
+        x
     }
 }
 

@@ -40,6 +40,8 @@ print.lpsugar_sparse_matrix <- function(x, ...) {
     NextMethod() |> as_sparse()
 }
 
+# Operations ------------------
+
 #' @export
 `==.lpsugar_sparse_matrix` <- function(e1, e2) {
     if (slam::is.simple_triplet_matrix(e1)) {
@@ -59,11 +61,25 @@ Ops.lpsugar_sparse_matrix <- function(e1, e2) {
         return(out)
     }
     
-    if (rlang::is_atomic(e1, n = 1)) {
-        e1 <- array(e1, dim = dim(e2))
+    op <- .Generic
+    
+    if (op == "-") {
+        if (is_zero(e1)) {
+            e2$v <- (-e2$v)
+            return(e2)
+        }
+        if (is_zero(e2)) {
+            return(e1)
+        }
     }
-    if (rlang::is_atomic(e2, n = 1)) {
-        e2 <- array(e2, dim = dim(e1))
+    
+    if (op == "+" || op == "-") {
+        if (rlang::is_atomic(e1, n = 1)) {
+            e1 <- array(e1, dim = dim(e2))
+        }
+        if (rlang::is_atomic(e2, n = 1)) {
+            e2 <- array(e2, dim = dim(e1))
+        }
     }
     
     NextMethod() |> as_sparse()
@@ -73,7 +89,25 @@ Math.lpsugar_sparse_matrix <- function(x, ...) {
     NextMethod() |> as_sparse()
 }
 
+
 # Utils -----------------------
+
+is_zero <- function(x) {
+    UseMethod("is_zero")
+}
+#' @export
+is_zero.default <- function(x) {
+    if (is.numeric(x)) {
+        all(x == 0)
+    } else {
+        FALSE
+    }
+}
+#' @export
+is_zero.slam_triplet_matrix <- function(x) {
+    length(x$v) == 0L
+}
+
 
 bind_simple_triplet_matrices <- function(mats) {
     # TODO Consider using the other function.
