@@ -29,3 +29,19 @@ transportation_benchmark <- function(n_warehouses = 50, n_markets = 20) {
             for (j in M) sum(x[, j]) <= demand[j],
         )
 }
+
+run_benchmark <- function(expr, ...) {
+    expr <- rlang::enquo(expr)
+    
+    bench::mark(
+        no_test = {
+            TESTING <<- FALSE
+            rlang::eval_tidy(expr)
+        },
+        test = {
+            TESTING <<- TRUE
+            rlang::eval_tidy(expr)
+        },
+        ...
+    )
+}
