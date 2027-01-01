@@ -666,8 +666,24 @@ compare_nl <- function(x, y, op, call) {
 # Multiplies each row for a constant
 # x[i, ] <- x[i, ] * c[i]
 horizontal_multiply <- function(x, c) {
+    UseMethod("horizontal_multiply")
+}
+
+#' @export
+horizontal_multiply.default <- function(x, c) {
     if (length(c) == 1L) {
-        x*c[1]
+        x * c[1]
+    }
+    else {
+        c <- array(c, dim = dim(x))
+        x * c
+    }
+}
+#' @export
+horizontal_multiply.simple_triplet_matrix <- function(x, c) {
+    if (length(c) == 1L) {
+        x$v <- x$v * c[1]
+        x
     }
     else {
         x$v <- x$v * c[x$i]
