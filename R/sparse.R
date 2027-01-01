@@ -29,7 +29,32 @@ print.lpsugar_sparse_matrix <- function(x, ...) {
         if (!missing(j)) {
             out <- out[, j]
         }
-    } else {
+    } 
+    else if (FALSE && is.integer(i) && missing(j) && nargs() == 3) {
+        # x[i, ], but not x[i]
+        i <- as.vector(i)
+        
+        if (is.unsorted(i)) {
+            # TODO
+            out <- NextMethod()
+        }
+        else {
+            keep <- match(x$i, i, 0L) > 0L
+            x$i <- x$i[keep]
+            x$j <- x$j[keep]
+            x$v <- x$v[keep]
+            
+            seq_rows <- seq_len(x$nrow)
+            row_missing <- match(seq_rows, i, 0L) == 0L
+            new_row <- seq_rows - cumsum(row_missing)
+            
+            x$i <- new_row[x$i]
+            x$nrow <- length(i)
+            
+            out <- x
+        }
+    }
+    else {
         out <- NextMethod()
     }
     
