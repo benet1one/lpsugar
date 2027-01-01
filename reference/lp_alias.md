@@ -310,14 +310,7 @@ p1$aliases
 #> with class 'lpsugar_nodrop'
 #> 
 #> $A
-#>      [,1]
-#> [1,]    0
-#> [2,]    0
-#> [3,]    0
-#> [4,]    0
-#> [5,]    0
-#> [6,]    0
-#> with class 'lpsugar_nodrop'
+#> [1] 0 0 0 0 0 0
 #> 
 #> 
 
