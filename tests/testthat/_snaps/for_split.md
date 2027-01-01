@@ -25,9 +25,7 @@
       with class 'lpsugar_sparse_matrix'
       
       $A
-           [,1]
-      [1,]    1
-      with class 'lpsugar_nodrop'
+      [1] 1
       
       
       $`i=1, j="b"`
@@ -37,9 +35,7 @@
       with class 'lpsugar_sparse_matrix'
       
       $A
-           [,1]
-      [1,]    1
-      with class 'lpsugar_nodrop'
+      [1] 1
       
       
       $`i=1, j="c"`
@@ -49,9 +45,7 @@
       with class 'lpsugar_sparse_matrix'
       
       $A
-           [,1]
-      [1,]    1
-      with class 'lpsugar_nodrop'
+      [1] 1
       
       
       $`i=2, j="a"`
@@ -61,9 +55,7 @@
       with class 'lpsugar_sparse_matrix'
       
       $A
-           [,1]
-      [1,]    2
-      with class 'lpsugar_nodrop'
+      [1] 2
       
       
       $`i=2, j="b"`
@@ -73,9 +65,7 @@
       with class 'lpsugar_sparse_matrix'
       
       $A
-           [,1]
-      [1,]    2
-      with class 'lpsugar_nodrop'
+      [1] 2
       
       
       $`i=2, j="c"`
@@ -85,9 +75,7 @@
       with class 'lpsugar_sparse_matrix'
       
       $A
-           [,1]
-      [1,]    2
-      with class 'lpsugar_nodrop'
+      [1] 2
       
       
 

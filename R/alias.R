@@ -128,9 +128,7 @@ lp_alias_manual <- function(.problem, definition, expression) {
         problem = .problem
     )
     
-    A <- matrix(NA_real_, nrow = length(ind), ncol = 1L) |> 
-        as_nodrop()
-    
+    A <- rep(NA_real_, length(ind))
     L <- matrix(0, nrow = length(ind), ncol = ncol(.problem)) |> 
         as_sparse()
     

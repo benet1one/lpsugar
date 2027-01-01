@@ -1,3 +1,14 @@
+# lpsugar 0.35.0
+
+## Breaking Changes
+
+* The `$A` field of variables is now an atomic vector instead of a single
+column matrix.
+
+## Performance Improvements
+
+* Minor performance improvements.
+
 # lpsugar 0.34.2
 
 ## Bug Fixes

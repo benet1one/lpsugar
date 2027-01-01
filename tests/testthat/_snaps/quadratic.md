@@ -34,11 +34,7 @@
       with class 'lpsugar_sparse_matrix'
       
       $A
-           [,1]
-      [1,]    1
-      [2,]    0
-      [3,]    0
-      with class 'lpsugar_nodrop'
+      [1] 1 0 0
       
 
 # ifelse quadratic

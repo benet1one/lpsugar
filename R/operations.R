@@ -387,13 +387,13 @@ power_v_c <- function(x, c, call) {
         
         i2 <- which(c == 2)
         x$L[i2, ] <- xsquared$L[i2, ]
-        x$A[i2, ] <- xsquared$A[i2, ]
+        x$A[i2] <- xsquared$A[i2]
     }
-    
+
     i0 <- which(c == 0)
     x$L[i0, ] <- 0
-    x$A[i0, ] <- 1
-    
+    x$A[i0] <- 1
+
     transformed_variable(x, call = call)
 }
 
@@ -474,9 +474,9 @@ matrix_multiply_v_c <- function(x, y, call) {
     if (is_quadratic(x)) {
         out$Q <- list()
     }
-    
+
     out$L <- matrix(nrow = 0, ncol = ncol(out$L))
-    out$A <- matrix(nrow = 0, ncol = 1)
+    out$A <- numeric()
     
     for (j in 1:ncol(y)) for (i in 1:nrow(x)) {
         z <- sum(x[i, ] * y[, j])
@@ -485,12 +485,10 @@ matrix_multiply_v_c <- function(x, y, call) {
             out$Q <- c(out$Q, z$Q)
         }
         out$L <- rbind(out$L, z$L)
-        out$A <- rbind(out$A, z$A)
+        out$A <- c(out$A, z$A)
     }
     
     out$L <- as_sparse(out$L)
-    out$A <- as_nodrop(out$A)
-    
     transformed_variable(out, call = call)
 }
 
@@ -531,18 +529,17 @@ matrix_multiply_v_v <- function(x, y, call) {
     
     out$Q <- list()
     out$L <- matrix(nrow = 0, ncol = ncol(out$L))
-    out$A <- matrix(nrow = 0, ncol = 1)
+    out$A <- numeric()
+
     
     for (j in 1:ncol(y)) for (i in 1:nrow(x)) {
         z <- sum(x[i, ] * y[, j])
         out$Q <- c(out$Q, z$Q)
         out$L <- rbind(out$L, z$L)
-        out$A <- rbind(out$A, z$A)
+        out$A <- c(out$A, z$A)
     }
     
     out$L <- as_sparse(out$L)
-    out$A <- as_nodrop(out$A)
-    
     transformed_variable(out, call = call)
 }
 

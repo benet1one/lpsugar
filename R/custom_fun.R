@@ -80,9 +80,7 @@ sum.lp_variable <- function(x, ..., na.rm = FALSE) {
     x$L <- slam::col_sums(x$L) |>
         matrix(nrow = 1L) |>
         as_sparse()
-    x$A <- sum(x$A) |>
-        matrix(nrow = 1L, ncol = 1L) |>
-        as_nodrop()
+    x$A <- sum(x$A)
     
     colnames(x$L) <- varnames
     

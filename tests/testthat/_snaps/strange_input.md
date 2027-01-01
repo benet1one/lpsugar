@@ -67,8 +67,6 @@
       with class 'lpsugar_sparse_matrix'
       
       $A
-           [,1]
-      [1,]    0
-      with class 'lpsugar_nodrop'
+      [1] 0
       
 
