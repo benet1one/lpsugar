@@ -23,11 +23,7 @@
       with class 'lpsugar_nodrop'
       
       $A
-           [,1]
-      [1,]    0
-      [2,]    0
-      [3,]    5
-      with class 'lpsugar_nodrop'
+      [1] 0 0 5
       
 
 ---
@@ -63,17 +59,7 @@
       with class 'lpsugar_nodrop'
       
       $A
-            [,1]
-       [1,]    2
-       [2,]    2
-       [3,]    2
-       [4,]    2
-       [5,]    2
-       [6,]    2
-       [7,]    2
-       [8,]    2
-       [9,]    2
-      with class 'lpsugar_nodrop'
+      [1] 2 2 2 2 2 2 2 2 2
       
 
 ---
@@ -101,11 +87,7 @@
       with class 'lpsugar_nodrop'
       
       $A
-           [,1]
-      [1,]    0
-      [2,]    0
-      [3,]    0
-      with class 'lpsugar_nodrop'
+      [1] 0 0 0
       
       $Q
       $Q[[1]]

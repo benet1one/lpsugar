@@ -452,7 +452,7 @@ bind_vv <- function(x, y) {
     }
     
     z$L <- rbind(x$L, y$L) |> as_nodrop()
-    z$A <- rbind(x$A, y$A) |> as_nodrop()
+    z$A <- c(x$A, y$A)
     
     transformed_variable(z, check_na = FALSE)
 }
@@ -472,15 +472,9 @@ bind_vc <- function(x, y) {
         x$Q <- c(x$Q, yq)
     }
     
-    x$L <- rbind(
-        x$L,
-        matrix(0, nrow = length(y), ncol = ncol(x$L))
-    ) |> as_nodrop()
-    
-    x$A <- rbind(
-        x$A,
-        matrix(y, ncol = 1L)
-    ) |> as_nodrop()
+    x$L <- rbind(x$L, matrix(0, nrow = length(y), ncol = ncol(x$L))) |> 
+        as_nodrop()
+    x$A <- c(x$A, y)
     
     transformed_variable(x)
 }
@@ -524,9 +518,9 @@ bind_cv <- function(x, y) {
     if (is_quadratic(x)) {
         x$Q <- x$Q[i]
     }
-    
+
     x$L <- x$L[i, ]
-    x$A <- x$A[i, ]
+    x$A <- x$A[c(i)]
     
     transformed_variable(x, check_na = FALSE)
 }
@@ -844,9 +838,9 @@ variable_indices <- function(old_n, definition, fixed_at, problem) {
 }
 
 new_A_coef <- function(ind, fixed_at, fixed_values) {
-    A <- matrix(0, ncol = 1, nrow = length(ind))
+    A <- numeric(length(ind))
     A[fixed_at] <- fixed_values
-    as_nodrop(A)
+    A
 }
 new_L_coef <- function(ind, ncol, colnames, fixed_at) {
     L <- matrix(0, ncol = ncol, nrow = length(ind))
@@ -901,7 +895,7 @@ recycle_var <- function(x, n) {
         }
         
         x$L <- x$L[i, ]
-        x$A <- x$A[i, ]
+        x$A <- rep(x$A, n)
         
         return(transformed_variable(x, check_na = FALSE))
     }

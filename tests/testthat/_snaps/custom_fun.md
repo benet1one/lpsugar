@@ -20,10 +20,7 @@
       with class 'lpsugar_nodrop'
       
       $A
-           [,1]
-      [1,]    0
-      [2,]    0
-      with class 'lpsugar_nodrop'
+      [1] 0 0
       
 
 # ifelse2

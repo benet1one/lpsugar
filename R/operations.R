@@ -386,12 +386,12 @@ power_v_c <- function(x, c, call) {
             lapply(\(q) q*0)
         
         x$L[i2, ] <- xsquared$L[i2, ]
-        x$A[i2, ] <- xsquared$A[i2, ]
+        x$A[i2] <- xsquared$A[i2]
     }
     
     x$L[c == 0, ] <- 0
-    x$A[c == 0, ] <- 1
-    
+    x$A[c == 0] <- 1
+
     transformed_variable(x, call = call)
 }
 
@@ -474,7 +474,7 @@ matrix_multiply_v_c <- function(x, y, call) {
     }
     
     out$L <- out$L[integer(), , drop = TRUE]
-    out$A <- out$A[integer(), , drop = TRUE]
+    out$A <- numeric()
     
     for (j in 1:ncol(y)) for (i in 1:nrow(x)) {
         z <- sum(x[i, ] * y[, j])
@@ -483,12 +483,10 @@ matrix_multiply_v_c <- function(x, y, call) {
             out$Q <- c(out$Q, z$Q)
         }
         out$L <- rbind(out$L, z$L)
-        out$A <- rbind(out$A, z$A)
+        out$A <- c(out$A, z$A)
     }
     
     out$L <- as_nodrop(out$L)
-    out$A <- as_nodrop(out$A)
-    
     transformed_variable(out, call = call)
 }
 
@@ -529,18 +527,16 @@ matrix_multiply_v_v <- function(x, y, call) {
     
     out$Q <- list()
     out$L <- out$L[integer(), , drop = TRUE]
-    out$A <- out$A[integer(), , drop = TRUE]
+    out$A <- numeric()
     
     for (j in 1:ncol(y)) for (i in 1:nrow(x)) {
         z <- sum(x[i, ] * y[, j])
         out$Q <- c(out$Q, z$Q)
         out$L <- rbind(out$L, z$L)
-        out$A <- rbind(out$A, z$A)
+        out$A <- c(out$A, z$A)
     }
     
     out$L <- as_nodrop(out$L)
-    out$A <- as_nodrop(out$A)
-    
     transformed_variable(out, call = call)
 }
 

@@ -73,16 +73,7 @@
       with class 'lpsugar_nodrop'
       
       $A
-           [,1]
-      [1,]    1
-      [2,]    2
-      [3,]    0
-      [4,]    0
-      [5,]    0
-      [6,]    0
-      [7,]    0
-      [8,]    3
-      with class 'lpsugar_nodrop'
+      [1] 1 2 0 0 0 0 0 3
       
 
 ---
@@ -157,13 +148,7 @@
       with class 'lpsugar_nodrop'
       
       $A
-           [,1]
-      [1,]    1
-      [2,]    2
-      [3,]    0
-      [4,]    0
-      [5,]    0
-      with class 'lpsugar_nodrop'
+      [1] 1 2 0 0 0
       
 
 # variable indexing
@@ -182,14 +167,7 @@
       with class 'lpsugar_nodrop'
       
       $A
-           [,1]
-      [1,]    0
-      [2,]    0
-      [3,]    0
-      [4,]    0
-      [5,]    0
-      [6,]    0
-      with class 'lpsugar_nodrop'
+      [1] 0 0 0 0 0 0
       
 
 ---
@@ -229,14 +207,7 @@
       with class 'lpsugar_nodrop'
       
       $A
-           [,1]
-      [1,]    0
-      [2,]    0
-      [3,]    0
-      [4,]    0
-      [5,]    0
-      [6,]    0
-      with class 'lpsugar_nodrop'
+      [1] 0 0 0 0 0 0
       
 
 # operations
