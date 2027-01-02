@@ -2,11 +2,14 @@
 # Class -----------------------
 
 as_sparse <- function(x) {
+    if (inherits(x, "lpsugar_sparse_matrix")) {
+        return(x)
+    }
     if (!inherits(x, "simple_triplet_matrix")) {
         x <- slam::as.simple_triplet_matrix(x)
     }
     
-    class(x) <- c("lpsugar_sparse_matrix", class(x)) |> unique()
+    class(x) <- c("lpsugar_sparse_matrix", class(x))
     return(x)
 }
 
