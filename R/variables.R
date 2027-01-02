@@ -519,7 +519,7 @@ bind_cv <- function(x, y) {
         x$Q <- x$Q[i]
     }
 
-    x$L <- x$L[i, ]
+    x$L <- extract_sparse_rows(x$L, i)
     x$A <- x$A[c(i)]
     
     transformed_variable(x, check_na = FALSE)
@@ -894,7 +894,8 @@ recycle_var <- function(x, n) {
             x$Q <- x$Q[i]
         }
         
-        x$L <- x$L[i, ]
+        # TODO Make specific function for this, maybe
+        x$L <- extract_sparse_rows(x$L, i)
         x$A <- rep(x$A, n)
         
         return(transformed_variable(x, check_na = FALSE))

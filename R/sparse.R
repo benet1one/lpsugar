@@ -22,46 +22,7 @@ print.lpsugar_sparse_matrix <- function(x, ...) {
 
 #' @export
 `[.lpsugar_sparse_matrix` <- function(x, i, j, drop = FALSE) {
-    if (!isFALSE(drop)) {
-        cli_abort("Internal error, drop = TRUE not available for sparse matrices")
-    }
-    
-    if (!missing(i) && anyDuplicated(i)) {
-        out <- lapply(i, \(r) x[r, ]) |> bind_simple_triplet_matrices()
-        
-        if (!missing(j)) {
-            out <- out[, j]
-        }
-    } 
-    else if (FALSE && is.integer(i) && missing(j) && nargs() == 3) {
-        # x[i, ], but not x[i]
-        i <- as.vector(i)
-        
-        if (is.unsorted(i)) {
-            # TODO
-            out <- NextMethod()
-        }
-        else {
-            keep <- match(x$i, i, 0L) > 0L
-            x$i <- x$i[keep]
-            x$j <- x$j[keep]
-            x$v <- x$v[keep]
-            
-            seq_rows <- seq_len(x$nrow)
-            row_missing <- match(seq_rows, i, 0L) == 0L
-            new_row <- seq_rows - cumsum(row_missing)
-            
-            x$i <- new_row[x$i]
-            x$nrow <- length(i)
-            
-            out <- x
-        }
-    }
-    else {
-        out <- NextMethod()
-    }
-    
-    as_sparse(out)
+    NextMethod() |> as_sparse()
 }
 #' @export
 `[<-.lpsugar_sparse_matrix` <- function(x, ..., value) {
@@ -136,6 +97,45 @@ is_zero.slam_triplet_matrix <- function(x) {
     length(x$v) == 0L
 }
 
+extract_sparse_rows <- function(x, i) {
+    if (anyNA(i)) {
+        cli_abort("Internal error: NA subscript not allowed.")
+    }
+    
+    i <- as.integer(i)
+    
+    
+    if (anyDuplicated(i)) {
+        # TODO Optimize this
+        out <- lapply(i, \(r) extract_sparse_rows(x, r)) |> 
+            bind_simple_triplet_matrices()
+
+        return(as_sparse(out))
+    }
+
+    keep <- match(x$i, i, 0L) > 0L
+    x$i <- x$i[keep]
+    x$j <- x$j[keep]
+    x$v <- x$v[keep]
+    
+    if (!is.null(x$dimnames[[1]])) {
+        x$dimnames[[1]] <- x$dimnames[[1]][i]
+    }
+    
+    if (length(i) == 1L) {
+        x$i[] <- 1L
+        x$nrow <- 1L
+    }
+    else {
+        new_row <- integer(x$nrow)
+        new_row[i] <- seq_along(i)
+        
+        x$i <- new_row[x$i]
+        x$nrow <- length(i)
+    }
+    
+    x
+}
 
 bind_simple_triplet_matrices <- function(mats) {
     # TODO Consider using the other function.

@@ -326,8 +326,8 @@ multiply_v_v <- function(x, y, call) {
     out <- x
     
     out$Q <- lapply(seq_len(max_n), function(i) {
-        xi <- x$L[i, ] |> c()
-        yi <- y$L[i, ] |> c()
+        xi <- extract_sparse_rows(x$L, i) |> c()
+        yi <- extract_sparse_rows(y$L, i) |> c()
         qi <- outer(xi, yi) + outer(yi, xi)
         
         rownames(qi) <- colnames(qi) <- colnames(x$L)
